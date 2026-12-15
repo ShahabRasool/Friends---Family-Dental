@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friends &amp; Family Dental | Premier Phoenix Dentistry in Glendale, AZ</title>
+  <meta name="description" content="Friends & Family Dental in Glendale, AZ — Dr. Lee has cared for Phoenix-area families since 1998. Cleanings, fillings, cosmetic dentistry, crowns, dentures, extractions and root canals. Call (623) 842-1075.">
+  <link rel="icon" href="assets/images/cropped-ffdental-bg-element-01-270x270.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (CDN for prototype — swap for compiled build in production / Drupal theme) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saguaro: { 950:'#0b2420', 900:'#12352f', 800:'#1a4a42', 700:'#245f55', 500:'#3f8f7f', 300:'#9fd4c4', 100:'#e3f3ee' },
+            sand:    { 50:'#fbf8f3', 100:'#f5efe6', 200:'#ebe1d1', 400:'#cdb998' },
+            coral:   { 300:'#ffb4a8', 400:'#ff9384', 500:'#f2705f', 600:'#d9584a' },
+            mint:    { 300:'#a8f0d6', 400:'#6fe3bd' }
+          },
+          fontFamily: {
+            display: ['"DM Serif Display"', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            glass: '0 20px 60px -20px rgba(11,36,32,.35)',
+            soft: '0 10px 40px -15px rgba(11,36,32,.25)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Only what Tailwind can't express: keyframes + a few effects */
+    @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes spin-slow { to { transform: rotate(360deg) } }
+    @keyframes marquee { to { transform: translateX(-50%) } }
+    @keyframes blob { 0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%} 50%{border-radius:58% 42% 38% 62% / 55% 38% 62% 45%} }
+    @keyframes shine { to { background-position: 200% center } }
+    .animate-floaty { animation: floaty 6s ease-in-out infinite }
+    .animate-floaty-late { animation: floaty 7s ease-in-out 1.5s infinite }
+    .animate-spin-slow { animation: spin-slow 22s linear infinite }
+    .animate-marquee { animation: marquee 38s linear infinite }
+    .animate-blob { animation: blob 14s ease-in-out infinite }
+    .text-shine { background: linear-gradient(90deg,#f2705f,#ffb4a8,#6fe3bd,#f2705f); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation: shine 6s linear infinite }
+    .reveal { opacity:0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1) }
+    .reveal.is-in { opacity:1; transform:none }
+    .grain::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.06; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") }
+    .no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{scrollbar-width:none}
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important } .reveal{opacity:1;transform:none} }
+  </style>
+
+  <!-- Structured data: only facts published on the original site -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Friends & Family Dental",
+    "url": "https://friendsfamilydental.com/",
+    "logo": "assets/images/ffdental-logo-01-clear.png",
+    "image": "assets/images/ffdental-photo-02-1024x589.jpg",
+    "telephone": "+1-623-842-1075",
+    "address": { "@type": "PostalAddress", "streetAddress": "4444 W Northern Ave, Ste A-3", "addressLocality": "Glendale", "addressRegion": "AZ", "postalCode": "85301", "addressCountry": "US" },
+    "areaServed": ["Glendale, AZ", "Phoenix, AZ"],
+    "foundingDate": "1998"
+  }
+  </script>
+</head>
+
+<body class="bg-sand-50 font-sans text-saguaro-950 antialiased overflow-x-clip">
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="top" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
+    <nav id="navbar" class="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-white/60 bg-white/70 py-2 pl-4 pr-2 shadow-soft backdrop-blur-xl transition-all duration-500">
+      <a href="#top" class="flex shrink-0 items-center" aria-label="Friends & Family Dental home">
+        <img src="assets/images/ffdental-logo-01-clear.png" alt="Friends & Family Dental logo" class="h-10 w-auto sm:h-12">
+      </a>
+
+      <ul class="hidden items-center gap-1 text-sm font-semibold lg:flex">
+        <li><a href="#about" class="rounded-full px-4 py-2 transition hover:bg-saguaro-100">About</a></li>
+        <li><a href="#doctor" class="rounded-full px-4 py-2 transition hover:bg-saguaro-100">Doctor</a></li>
+        <li><a href="#services" class="rounded-full px-4 py-2 transition hover:bg-saguaro-100">Services</a></li>
+        <li><a href="#insurance" class="rounded-full px-4 py-2 transition hover:bg-saguaro-100">Insurance</a></li>
+        <li><a href="#reviews" class="rounded-full px-4 py-2 transition hover:bg-saguaro-100">Testimonials</a></li>
+        <li><a href="#contact" class="rounded-full px-4 py-2 transition hover:bg-saguaro-100">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="tel:+16238421075" class="hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-saguaro-800 transition hover:bg-saguaro-100 md:inline-flex">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.3a1 1 0 01.95.68l1.1 3.3a1 1 0 01-.5 1.2L7.4 9.2a11 11 0 005.4 5.4l1-1.5a1 1 0 011.2-.5l3.3 1.1a1 1 0 01.7.95V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z"/></svg>
+          (623) 842-1075
+        </a>
+        <a href="#appointment" class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-saguaro-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-saguaro-800">
+          <span class="relative z-10">Book a visit</span>
+          <svg class="relative z-10 h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full bg-saguaro-100 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu with quick actions -->
+    <div id="mobileMenu" class="mx-auto mt-2 hidden max-w-7xl rounded-3xl border border-white/60 bg-white/90 p-4 shadow-glass backdrop-blur-xl lg:hidden">
+      <ul class="grid gap-1 text-base font-semibold">
+        <li><a href="#about" class="block rounded-2xl px-4 py-3 hover:bg-saguaro-100">About</a></li>
+        <li><a href="#doctor" class="block rounded-2xl px-4 py-3 hover:bg-saguaro-100">Doctor</a></li>
+        <li><a href="#services" class="block rounded-2xl px-4 py-3 hover:bg-saguaro-100">Services</a></li>
+        <li><a href="#insurance" class="block rounded-2xl px-4 py-3 hover:bg-saguaro-100">Insurance</a></li>
+        <li><a href="#reviews" class="block rounded-2xl px-4 py-3 hover:bg-saguaro-100">Testimonials</a></li>
+        <li><a href="#contact" class="block rounded-2xl px-4 py-3 hover:bg-saguaro-100">Contact</a></li>
+      </ul>
+      <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-bold">
+        <a href="tel:+16238421075" class="rounded-2xl bg-saguaro-900 px-2 py-3 text-white">Call</a>
+        <a href="#appointment" class="rounded-2xl bg-coral-500 px-2 py-3 text-white">Book</a>
+        <a href="https://maps.google.com/?q=4444+W+Northern+Ave+Ste+A-3+Glendale+AZ+85301" target="_blank" rel="noopener" class="rounded-2xl bg-saguaro-100 px-2 py-3 text-saguaro-900">Directions</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="grain relative isolate overflow-hidden bg-saguaro-900 pb-20 pt-32 text-white sm:pt-36 lg:pb-28">
+      <!-- glow orbs -->
+      <div class="absolute -left-40 top-10 -z-10 h-[30rem] w-[30rem] rounded-full bg-mint-400/25 blur-3xl"></div>
+      <div class="absolute -right-32 bottom-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-coral-500/25 blur-3xl"></div>
+      <!-- desert horizon line art -->
+      <svg class="absolute inset-x-0 bottom-0 -z-10 w-full text-saguaro-800" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 120 L180 70 L320 110 L520 40 L700 100 L860 60 L1040 115 L1220 55 L1440 100 V160 H0 Z"/></svg>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-mint-300 backdrop-blur">
+            <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint-400 opacity-75"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-mint-400"></span></span>
+            Premier Phoenix Dentistry · Glendale, AZ
+          </p>
+          <h1 class="reveal mt-6 font-display text-5xl leading-[1.02] sm:text-6xl xl:text-7xl">
+            The dentist your <em class="text-shine">friends &amp; family</em> already trust.
+          </h1>
+          <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-saguaro-100/85">
+            With Dr. Lee's decades of experience, you can feel confident about choosing us for all your dental needs — from routine cleanings to crowns, dentures and root canals.
+          </p>
+          <div class="reveal mt-9 flex flex-wrap gap-3">
+            <a href="#appointment" class="inline-flex items-center gap-2 rounded-full bg-coral-500 px-7 py-4 font-bold text-white shadow-lg shadow-coral-500/30 transition hover:-translate-y-0.5 hover:bg-coral-600">
+              Request an appointment
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="tel:+16238421075" class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-4 font-bold backdrop-blur transition hover:bg-white/15">
+              Call (623) 842-1075
+            </a>
+          </div>
+
+          <dl class="reveal mt-12 grid max-w-lg grid-cols-3 divide-x divide-white/10 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+            <div class="px-3 first:pl-0">
+              <dt class="text-xs font-medium text-saguaro-300">Experience</dt>
+              <dd class="mt-1 font-display text-3xl"><span data-count="20">0</span>+ yrs</dd>
+            </div>
+            <div class="px-3">
+              <dt class="text-xs font-medium text-saguaro-300">Practice since</dt>
+              <dd class="mt-1 font-display text-3xl">1998</dd>
+            </div>
+            <div class="px-3">
+              <dt class="text-xs font-medium text-saguaro-300">Services</dt>
+              <dd class="mt-1 font-display text-3xl"><span data-count="8">0</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="relative lg:col-span-6">
+          <div class="reveal relative mx-auto aspect-[4/5] w-full max-w-md sm:max-w-lg">
+            <div class="animate-blob absolute inset-0 overflow-hidden border-4 border-white/10 bg-saguaro-700 shadow-glass">
+              <img src="assets/images/ffdental-photo-01-1024x1024.jpg" alt="Dental procedure at Friends & Family Dental" class="h-full w-full object-cover" loading="eager">
+              <div class="absolute inset-0 bg-gradient-to-t from-saguaro-950/50 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- rotating badge -->
+            <div class="absolute -left-4 top-6 grid h-28 w-28 place-items-center rounded-full bg-coral-500 text-white shadow-glass sm:-left-10 sm:h-32 sm:w-32">
+              <svg class="animate-spin-slow absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
+                <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+                <text font-size="9.5" font-weight="700" letter-spacing="2.2" fill="white"><textPath href="#circ">FRIENDS • FAMILY • DENTAL • GLENDALE •</textPath></text>
+              </svg>
+              <svg class="h-9 w-9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-1.6-1-3.3-1.5-5-1.2C4 2.8 2.5 5.4 3 8.6c.3 2 1 3.6 1.6 5.6.5 1.7.7 3.6 1.3 5.3.4 1 1 1.9 2 1.9 1.3 0 1.6-1.6 1.8-2.6.3-1.6.6-3.6 2.3-3.6s2 2 2.3 3.6c.2 1 .5 2.6 1.8 2.6 1 0 1.6-.9 2-1.9.6-1.7.8-3.6 1.3-5.3.6-2 1.3-3.6 1.6-5.6.5-3.2-1-5.8-4-6.3-1.7-.3-3.4.2-5 1.2z"/></svg>
+            </div>
+
+            <!-- glass card: doctor -->
+            <div class="animate-floaty absolute -bottom-6 -left-2 w-60 rounded-3xl border border-white/30 bg-white/15 p-4 text-white shadow-glass backdrop-blur-xl sm:-left-12">
+              <p class="text-xs font-semibold text-mint-300">Your dentist</p>
+              <p class="mt-1 font-display text-2xl leading-tight">Dr. Lee</p>
+              <p class="mt-1 text-sm text-white/80">Creighton University School of Dentistry, 1991</p>
+            </div>
+
+            <!-- glass card: review gist -->
+            <div class="animate-floaty-late absolute -right-2 top-1/2 w-56 rounded-3xl border border-white/30 bg-white/90 p-4 text-saguaro-950 shadow-glass backdrop-blur-xl sm:-right-8">
+              <div class="flex gap-0.5 text-coral-500" aria-label="Five stars">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+              </div>
+              <p class="mt-2 text-sm font-semibold leading-snug">"Dr. Lee and Patrice make you feel like family."</p>
+              <p class="mt-1 text-xs text-saguaro-700">— Corey B., patient review (summary)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES MARQUEE ===================== -->
+    <div class="relative overflow-hidden border-y border-saguaro-800 bg-saguaro-950 py-5 text-white" aria-hidden="true">
+      <div class="animate-marquee flex w-max gap-10 whitespace-nowrap font-display text-2xl sm:text-3xl" id="marquee"></div>
+    </div>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="relative py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
+        <div class="reveal relative order-2 lg:order-1">
+          <div class="overflow-hidden rounded-[2.5rem] bg-sand-200 shadow-soft">
+            <img src="assets/images/ffdental-photo-02-1024x589.jpg" alt="Front of the Friends & Family Dental building on W Northern Ave, Glendale" class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105" loading="lazy">
+          </div>
+          <div class="absolute -bottom-8 right-6 flex items-center gap-4 rounded-3xl bg-white p-5 shadow-glass sm:right-10">
+            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-saguaro-100 text-saguaro-800">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold">4444 W Northern Ave, Ste A-3</p>
+              <p class="text-sm text-saguaro-700">Glendale, AZ 85301</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <p class="reveal text-sm font-bold text-coral-600">About our practice</p>
+          <h2 class="reveal mt-3 font-display text-4xl leading-tight sm:text-5xl">Gentle, honest dental care for the whole family.</h2>
+          <p class="reveal mt-6 text-lg leading-relaxed text-saguaro-800">
+            Friends &amp; Family Dental is a Phoenix-area practice with over 20 years of experience. Our patients come back for the same reasons they tell their friends about us: a gentle touch, a friendly team, and clear explanations of costs and coverage before any work begins.
+          </p>
+          <ul class="reveal mt-8 grid gap-4 sm:grid-cols-2">
+            <li class="rounded-3xl border border-sand-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-soft">
+              <p class="font-bold">Gentle care</p><p class="mt-1 text-sm text-saguaro-700">Patients describe visits so relaxing they nearly fall asleep.</p>
+            </li>
+            <li class="rounded-3xl border border-sand-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-soft">
+              <p class="font-bold">Clear costs</p><p class="mt-1 text-sm text-saguaro-700">Coverage and pricing explained up front — no surprises.</p>
+            </li>
+            <li class="rounded-3xl border border-sand-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-soft">
+              <p class="font-bold">Friendly team</p><p class="mt-1 text-sm text-saguaro-700">A staff that greets you like family every visit.</p>
+            </li>
+            <li class="rounded-3xl border border-sand-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-soft">
+              <p class="font-bold">Up-to-date office</p><p class="mt-1 text-sm text-saguaro-700">A clean, hygienic and modern environment.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DOCTOR ===================== -->
+    <section id="doctor" class="bg-saguaro-100/60 py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid gap-14 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="reveal text-sm font-bold text-coral-600">Meet the doctor</p>
+            <h2 class="reveal mt-3 font-display text-4xl leading-tight sm:text-5xl">Dr. Lee — three decades of dentistry.</h2>
+            <p class="reveal mt-6 text-lg leading-relaxed text-saguaro-800">
+              Dr. Lee earned his dental degree from Creighton University School of Dentistry and completed an advanced General Dentistry residency there. After practising in California, he moved to Phoenix and opened his own private practice in 1998.
+            </p>
+            <a href="#appointment" class="reveal mt-8 inline-flex items-center gap-2 rounded-full bg-saguaro-900 px-6 py-3.5 font-bold text-white transition hover:bg-saguaro-800">Book with Dr. Lee
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+
+          <!-- Timeline -->
+          <ol class="relative lg:col-span-7 lg:pl-10">
+            <span class="absolute bottom-4 left-[1.15rem] top-4 w-0.5 bg-gradient-to-b from-coral-400 via-saguaro-500 to-mint-400 lg:left-[3.65rem]" aria-hidden="true"></span>
+            <li class="reveal relative flex gap-6 pb-10">
+              <span class="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-coral-500 text-sm font-bold text-white ring-8 ring-saguaro-100">1</span>
+              <div class="flex-1 rounded-3xl bg-white p-6 shadow-soft"><p class="font-display text-3xl text-coral-600">1991</p><p class="mt-1 font-bold">Graduated — Creighton University School of Dentistry</p></div>
+            </li>
+            <li class="reveal relative flex gap-6 pb-10">
+              <span class="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-saguaro-700 text-sm font-bold text-white ring-8 ring-saguaro-100">2</span>
+              <div class="flex-1 rounded-3xl bg-white p-6 shadow-soft"><p class="font-display text-3xl text-saguaro-700">Residency</p><p class="mt-1 font-bold">Advanced General Dentistry residency at Creighton</p></div>
+            </li>
+            <li class="reveal relative flex gap-6 pb-10">
+              <span class="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-saguaro-500 text-sm font-bold text-white ring-8 ring-saguaro-100">3</span>
+              <div class="flex-1 rounded-3xl bg-white p-6 shadow-soft"><p class="font-display text-3xl text-saguaro-500">California</p><p class="mt-1 font-bold">Practised dentistry in California</p></div>
+            </li>
+            <li class="reveal relative flex gap-6">
+              <span class="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mint-400 text-sm font-bold text-saguaro-950 ring-8 ring-saguaro-100">4</span>
+              <div class="flex-1 rounded-3xl bg-saguaro-900 p-6 text-white shadow-soft"><p class="font-display text-3xl text-mint-300">1998</p><p class="mt-1 font-bold">Opened his private practice in Phoenix</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section id="services" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="reveal text-sm font-bold text-coral-600">Our services</p>
+            <h2 class="reveal mt-3 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">Everything your smile needs, under one roof.</h2>
+          </div>
+          <a href="#appointment" class="reveal inline-flex items-center gap-2 rounded-full border-2 border-saguaro-900 px-6 py-3 font-bold transition hover:bg-saguaro-900 hover:text-white">Ask about a treatment</a>
+        </div>
+
+        <div id="servicesGrid" class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================== REVIEWS ===================== -->
+    <section id="reviews" class="grain relative overflow-hidden bg-saguaro-900 py-24 text-white sm:py-32">
+      <div class="absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-coral-500/20 blur-3xl"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="reveal text-sm font-bold text-mint-300">Testimonials</p>
+            <h2 class="reveal mt-3 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">Patients who became <em class="text-coral-300">family.</em></h2>
+          </div>
+          <div class="flex gap-2">
+            <button id="revPrev" class="grid h-12 w-12 place-items-center rounded-full border border-white/20 transition hover:bg-white hover:text-saguaro-900" aria-label="Previous review"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
+            <button id="revNext" class="grid h-12 w-12 place-items-center rounded-full bg-coral-500 transition hover:bg-coral-600" aria-label="Next review"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <!-- NOTE: review text below are short summaries of the 10 reviews on the original site — paste the verbatim review text before going live. -->
+        <div id="reviewTrack" class="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4" tabindex="0" aria-label="Patient reviews"></div>
+        <p class="mt-4 text-xs text-white/50">Summaries of reviews published on friendsfamilydental.com.</p>
+      </div>
+    </section>
+
+    <!-- ===================== INSURANCE ===================== -->
+    <section id="insurance" class="py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-coral-400 via-coral-500 to-coral-600 p-8 text-white shadow-glass sm:p-14">
+          <svg class="absolute -right-10 -top-10 h-64 w-64 text-white/10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/></svg>
+          <div class="relative grid items-center gap-8 lg:grid-cols-3">
+            <div class="lg:col-span-2">
+              <p class="text-sm font-bold text-white/80">Insurance</p>
+              <h2 class="mt-2 font-display text-4xl leading-tight sm:text-5xl">We accept a large number of insurance providers.</h2>
+              <p class="mt-4 max-w-xl text-lg text-white/90">Not sure if your plan is covered? Give us a call — we'll check your benefits and explain your costs before treatment.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <a href="tel:+16238421075" class="rounded-full bg-white px-6 py-4 text-center font-bold text-coral-600 transition hover:-translate-y-0.5">Check my coverage</a>
+              <a href="#appointment" class="rounded-full border-2 border-white/60 px-6 py-4 text-center font-bold transition hover:bg-white/10">Request a visit</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== APPOINTMENT ===================== -->
+    <section id="appointment" class="bg-sand-100 py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="reveal text-sm font-bold text-coral-600">Appointment</p>
+          <h2 class="reveal mt-3 font-display text-4xl leading-tight sm:text-5xl">Pick a day. Pick a time. We'll do the rest.</h2>
+          <p class="reveal mt-5 text-lg text-saguaro-800">Choose your preferred date and time and our team will call you to confirm.</p>
+          <div class="reveal mt-8 rounded-3xl bg-white p-6 shadow-soft">
+            <p class="text-sm font-semibold text-saguaro-700">Prefer to talk?</p>
+            <a href="tel:+16238421075" class="mt-1 block font-display text-3xl text-saguaro-900 hover:text-coral-600">(623) 842-1075</a>
+          </div>
+        </div>
+
+        <form id="apptForm" class="reveal rounded-[2rem] border border-white bg-white/80 p-6 shadow-glass backdrop-blur sm:p-10 lg:col-span-8" novalidate>
+          <!-- Step 1: Service -->
+          <fieldset>
+            <legend class="flex items-center gap-3 text-lg font-bold"><span class="grid h-8 w-8 place-items-center rounded-full bg-saguaro-900 text-sm text-white">1</span>What do you need?</legend>
+            <div id="svcChips" class="mt-4 flex flex-wrap gap-2"></div>
+          </fieldset>
+
+          <!-- Step 2: Day + date -->
+          <fieldset class="mt-9">
+            <div class="flex items-center justify-between gap-3">
+              <legend class="flex items-center gap-3 text-lg font-bold"><span class="grid h-8 w-8 place-items-center rounded-full bg-saguaro-900 text-sm text-white">2</span>Choose a day</legend>
+              <p id="monthLabel" class="text-sm font-semibold text-saguaro-700"></p>
+            </div>
+            <div class="relative mt-4">
+              <div id="dateTrack" class="no-scrollbar flex snap-x gap-2.5 overflow-x-auto pb-2"></div>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Time -->
+          <fieldset class="mt-9">
+            <legend class="flex items-center gap-3 text-lg font-bold"><span class="grid h-8 w-8 place-items-center rounded-full bg-saguaro-900 text-sm text-white">3</span>Choose a time</legend>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div><p class="mb-2 text-xs font-bold text-saguaro-700">Morning</p><div id="amSlots" class="grid grid-cols-3 gap-2"></div></div>
+              <div><p class="mb-2 text-xs font-bold text-saguaro-700">Afternoon</p><div id="pmSlots" class="grid grid-cols-3 gap-2"></div></div>
+            </div>
+          </fieldset>
+
+          <!-- Step 4: Details -->
+          <fieldset class="mt-9">
+            <legend class="flex items-center gap-3 text-lg font-bold"><span class="grid h-8 w-8 place-items-center rounded-full bg-saguaro-900 text-sm text-white">4</span>Your details</legend>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <label class="block"><span class="text-sm font-semibold">Full name</span>
+                <input id="fName" name="name" required autocomplete="name" class="mt-1.5 w-full rounded-2xl border border-sand-200 bg-sand-50 px-4 py-3.5 text-base outline-none transition focus:border-saguaro-500 focus:bg-white focus:ring-4 focus:ring-saguaro-100" placeholder="Jane Smith"></label>
+              <label class="block"><span class="text-sm font-semibold">Phone</span>
+                <input id="fPhone" name="phone" type="tel" required autocomplete="tel" class="mt-1.5 w-full rounded-2xl border border-sand-200 bg-sand-50 px-4 py-3.5 text-base outline-none transition focus:border-saguaro-500 focus:bg-white focus:ring-4 focus:ring-saguaro-100" placeholder="(623) 000-0000"></label>
+              <label class="block sm:col-span-2"><span class="text-sm font-semibold">Email <span class="font-normal text-saguaro-500">(optional)</span></span>
+                <input name="email" type="email" autocomplete="email" class="mt-1.5 w-full rounded-2xl border border-sand-200 bg-sand-50 px-4 py-3.5 text-base outline-none transition focus:border-saguaro-500 focus:bg-white focus:ring-4 focus:ring-saguaro-100" placeholder="you@example.com"></label>
+              <div class="flex flex-wrap gap-3 sm:col-span-2">
+                <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-sand-200 bg-sand-50 px-4 py-2.5 text-sm font-semibold has-[:checked]:border-saguaro-700 has-[:checked]:bg-saguaro-100"><input type="radio" name="ptype" value="new" class="accent-saguaro-700" checked> New patient</label>
+                <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-sand-200 bg-sand-50 px-4 py-2.5 text-sm font-semibold has-[:checked]:border-saguaro-700 has-[:checked]:bg-saguaro-100"><input type="radio" name="ptype" value="existing" class="accent-saguaro-700"> Existing patient</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Summary + submit -->
+          <div class="mt-9 flex flex-col gap-4 rounded-3xl bg-saguaro-900 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold text-mint-300">Your request</p>
+              <p id="summary" class="mt-1 font-bold">Pick a service, day and time</p>
+            </div>
+            <button type="submit" class="rounded-full bg-coral-500 px-7 py-4 font-bold transition hover:bg-coral-600 disabled:cursor-not-allowed disabled:opacity-50">Send request</button>
+          </div>
+          <p id="formMsg" class="mt-4 hidden rounded-2xl p-4 text-sm font-semibold" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="reveal text-sm font-bold text-coral-600">FAQ</p>
+          <h2 class="reveal mt-3 font-display text-4xl leading-tight sm:text-5xl">Good questions, honest answers.</h2>
+        </div>
+        <div id="faq" class="grid gap-3 lg:col-span-8"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="pb-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal grid overflow-hidden rounded-[2.5rem] bg-saguaro-950 text-white shadow-glass lg:grid-cols-2">
+          <div class="p-8 sm:p-14">
+            <p class="text-sm font-bold text-mint-300">Visit us</p>
+            <h2 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">Come say hello in Glendale.</h2>
+            <dl class="mt-10 grid gap-6">
+              <div class="flex gap-4"><dt class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-mint-300"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="sr-only">Address</span></dt>
+                <dd><p class="font-bold">4444 W Northern Ave, Ste A-3</p><p class="text-white/70">Glendale, AZ 85301</p></dd></div>
+              <div class="flex gap-4"><dt class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-mint-300"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.3a1 1 0 01.95.68l1.1 3.3a1 1 0 01-.5 1.2L7.4 9.2a11 11 0 005.4 5.4l1-1.5a1 1 0 011.2-.5l3.3 1.1a1 1 0 01.7.95V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z"/></svg><span class="sr-only">Phone</span></dt>
+                <dd><a href="tel:+16238421075" class="font-bold hover:text-coral-300">(623) 842-1075</a><p class="text-white/70">Call for office hours</p></dd></div>
+            </dl>
+            <div class="mt-10 flex flex-wrap gap-3">
+              <a href="https://maps.google.com/?q=4444+W+Northern+Ave+Ste+A-3+Glendale+AZ+85301" target="_blank" rel="noopener" class="rounded-full bg-coral-500 px-6 py-3.5 font-bold transition hover:bg-coral-600">Get directions</a>
+              <a href="#appointment" class="rounded-full border border-white/25 px-6 py-3.5 font-bold transition hover:bg-white/10">Book a visit</a>
+            </div>
+          </div>
+          <div class="min-h-[22rem] bg-saguaro-800">
+            <iframe title="Map to Friends & Family Dental" class="h-full min-h-[22rem] w-full grayscale-[30%]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=4444+W+Northern+Ave+Ste+A-3,+Glendale,+AZ+85301&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-sand-200 bg-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <img src="assets/images/ffdental-logo-01-clear.png" alt="Friends & Family Dental logo" class="h-14 w-auto">
+        <p class="mt-4 max-w-sm text-saguaro-700">Premier Phoenix Dentistry. Caring for Glendale and Phoenix-area families since 1998.</p>
+      </div>
+      <div>
+        <p class="font-bold">Explore</p>
+        <ul class="mt-3 grid gap-2 text-saguaro-700">
+          <li><a href="#about" class="hover:text-coral-600">About</a></li>
+          <li><a href="#doctor" class="hover:text-coral-600">Doctor</a></li>
+          <li><a href="#services" class="hover:text-coral-600">Services</a></li>
+          <li><a href="#insurance" class="hover:text-coral-600">Insurance</a></li>
+          <li><a href="#reviews" class="hover:text-coral-600">Testimonials</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold">Contact</p>
+        <p class="mt-3 text-saguaro-700">4444 W Northern Ave, Ste A-3<br>Glendale, AZ 85301</p>
+        <a href="tel:+16238421075" class="mt-2 block font-bold text-saguaro-900 hover:text-coral-600">(623) 842-1075</a>
+      </div>
+    </div>
+    <div class="border-t border-sand-200 py-6 text-center text-sm text-saguaro-700">© <span id="yr"></span> Friends &amp; Family Dental. All rights reserved.</div>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+  {
+    // ---- Data (from the original site) ----
+    const services = [
+      { name:'Oral Hygiene', desc:'Thorough cleanings and check-ups that keep teeth and gums healthy.', icon:'M12 3c-1.6-1-3.3-1.4-5-1.1C4 2.5 2.6 5 3 8.2c.3 2 1 3.7 1.6 5.7.5 1.7.7 3.7 1.4 5.4.4 1 1 1.7 1.9 1.7 1.3 0 1.6-1.6 1.8-2.6.3-1.6.6-3.6 2.3-3.6s2 2 2.3 3.6c.2 1 .5 2.6 1.8 2.6.9 0 1.5-.7 1.9-1.7.7-1.7.9-3.7 1.4-5.4.6-2 1.3-3.7 1.6-5.7.4-3.2-1-5.7-4-6.3C15.3 1.6 13.6 2 12 3z' },
+      { name:'Dental Fillings', desc:'Natural-looking fillings that restore strength after a cavity.', icon:'M12 2l2.4 6.6L21 9l-5.2 4.3L17.6 20 12 16.3 6.4 20l1.8-6.7L3 9l6.6-.4z' },
+      { name:'Cosmetic Dentistry', desc:'Brighter, more even smiles with treatments tailored to you.', icon:'M5 3l1.5 3.5L10 8 6.5 9.5 5 13 3.5 9.5 0 8l3.5-1.5zM16 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' },
+      { name:'Periodontal Therapy', desc:'Gum-disease treatment that protects the foundation of your smile.', icon:'M12 21s-8-4.5-8-11.5A4.5 4.5 0 0112 6a4.5 4.5 0 018 3.5C20 16.5 12 21 12 21z' },
+      { name:'Crowns & Bridges', desc:'Durable restorations that rebuild damaged or missing teeth.', icon:'M3 8l4 4 5-7 5 7 4-4-2 11H5z' },
+      { name:'Dentures & Repairs', desc:'Comfortable full or partial dentures, plus quick repairs.', icon:'M4 10c0-3 3.6-5 8-5s8 2 8 5v2c0 3-3.6 7-8 7s-8-4-8-7zM8 11v3M12 11v4M16 11v3' },
+      { name:'Tooth Extraction', desc:'Gentle removal when a tooth can’t be saved.', icon:'M12 2v8M8 6l4 4 4-4M6 14h12l-2 8H8z' },
+      { name:'Root Canals', desc:'Relieve pain and save your natural tooth.', icon:'M12 3c-3 0-6 1.5-6 5 0 2.5 1.2 4 1.8 6.5.5 2.2.6 5.5 2.2 5.5 1.4 0 1.2-4 2-4s.6 4 2 4c1.6 0 1.7-3.3 2.2-5.5C16.8 12 18 10.5 18 8c0-3.5-3-5-6-5z' }
+    ];
+    // Short summaries of reviews shown on the original site — replace with verbatim text before launch.
+    const reviews = [
+      { n:'Ashley Duncan', t:'The best dentist I have ever been to.' },
+      { n:'Corey Bowen', t:'Dr. Lee and Patrice make me feel like family every time.' },
+      { n:'klung am', t:'Every visit has been pleasant and the office is very accommodating.' },
+      { n:'Rob Lee', t:'Dr. Lee is gentle, and the billing is always clear.' },
+      { n:'Jason Morris', t:'We trust this office — costs and coverage are explained up front.' },
+      { n:'Rachel Lee', t:'Personable, gentle and hygienic, in an up-to-date office.' },
+      { n:'Patty suppa', t:'I look forward to my regular visits — great staff, clean teeth.' },
+      { n:'Jamie bittle', t:'A smart dentist who made sure my crown didn’t hurt.' },
+      { n:'Helen muro', t:'Visits are so relaxing I almost fall asleep in the chair.' },
+      { n:'Larry B', t:'Friendly staff and a dentist who truly cares about his patients.' }
+    ];
+    const faqs = [
+      { q:'Do you accept my insurance?', a:'We accept a large number of insurance providers. Call (623) 842-1075 and our team will check your coverage and explain your costs before treatment.' },
+      { q:'Where is the office?', a:'4444 W Northern Ave, Ste A-3, Glendale, AZ 85301 — serving Glendale and the greater Phoenix area.' },
+      { q:'Do you treat the whole family?', a:'Yes. From routine hygiene visits to crowns, dentures and root canals, we care for patients of all ages.' },
+      { q:'What are your office hours?', a:'Please call (623) 842-1075 for current hours and availability.' },
+      { q:'How long has Dr. Lee been practising?', a:'Dr. Lee graduated from Creighton University School of Dentistry in 1991 and opened his Phoenix practice in 1998.' }
+    ];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    // ---- Marquee ----
+    const mq = services.map(s => `<span class="flex items-center gap-10">${esc(s.name)}<svg class="h-5 w-5 text-coral-400" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.5 7.5L20 10l-7.5 2.5L10 20l-2.5-7.5L0 10l7.5-2.5z"/></svg></span>`).join('');
+    document.getElementById('marquee').innerHTML = mq + mq;
+
+    // ---- Services bento ----
+    document.getElementById('servicesGrid').innerHTML = services.map((s, i) => {
+      const featured = i === 0 || i === 5;
+      return `<article class="reveal group relative overflow-hidden rounded-[2rem] p-7 transition duration-500 hover:-translate-y-1.5 ${featured ? 'bg-saguaro-900 text-white lg:col-span-2' : 'border border-sand-200 bg-white hover:border-saguaro-300 hover:shadow-soft'}">
+        <div class="absolute -right-10 -top-10 h-32 w-32 rounded-full ${featured ? 'bg-mint-400/20' : 'bg-saguaro-100'} transition duration-500 group-hover:scale-150"></div>
+        <div class="relative grid h-14 w-14 place-items-center rounded-2xl ${featured ? 'bg-coral-500 text-white' : 'bg-saguaro-100 text-saguaro-800'}">
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${s.icon}"/></svg>
+        </div>
+        <h3 class="relative mt-6 font-display text-2xl">${esc(s.name)}</h3>
+        <p class="relative mt-2 ${featured ? 'text-white/75' : 'text-saguaro-700'}">${esc(s.desc)}</p>
+        <a href="#appointment" data-svc="${esc(s.name)}" class="svc-link relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold ${featured ? 'text-mint-300' : 'text-coral-600'}">Book this <span class="transition group-hover:translate-x-1">→</span></a>
+      </article>`;
+    }).join('');
+
+    // ---- Reviews ----
+    const star = '<svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>';
+    const track = document.getElementById('reviewTrack');
+    track.innerHTML = reviews.map((r, i) => `
+      <figure class="flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-[2rem] border border-white/10 ${i % 3 === 1 ? 'bg-coral-500' : 'bg-white/[0.06]'} p-7 backdrop-blur sm:w-[22rem]">
+        <div>
+          <div class="flex gap-0.5 ${i % 3 === 1 ? 'text-white' : 'text-coral-300'}">${star.repeat(5)}</div>
+          <blockquote class="mt-5 font-display text-2xl leading-snug">${esc(r.t)}</blockquote>
+        </div>
+        <figcaption class="mt-8 flex items-center gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-white/15 font-bold">${esc(r.n.charAt(0).toUpperCase())}</span>
+          <span><span class="block font-bold">${esc(r.n)}</span><span class="text-sm text-white/60">Patient review</span></span>
+        </figcaption>
+      </figure>`).join('');
+    const step = () => (track.firstElementChild?.offsetWidth || 300) + 20;
+    document.getElementById('revNext').addEventListener('click', () => track.scrollBy({ left: step(), behavior:'smooth' }));
+    document.getElementById('revPrev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior:'smooth' }));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') track.scrollBy({left:step()}); if (e.key === 'ArrowLeft') track.scrollBy({left:-step()}); });
+    let auto = setInterval(() => {
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) track.scrollTo({ left:0, behavior:'smooth' });
+      else track.scrollBy({ left: step(), behavior:'smooth' });
+    }, 4500);
+    track.addEventListener('pointerenter', () => clearInterval(auto));
+
+    // ---- FAQ ----
+    document.getElementById('faq').innerHTML = faqs.map(f => `
+      <details class="reveal group rounded-3xl border border-sand-200 bg-white p-6 transition open:shadow-soft">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">${esc(f.q)}
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-saguaro-100 text-saguaro-800 transition group-open:rotate-45 group-open:bg-coral-500 group-open:text-white">+</span>
+        </summary>
+        <p class="mt-3 text-saguaro-700">${esc(f.a)}</p>
+      </details>`).join('');
+
+    // ---- Appointment form ----
+    const state = { svc:null, date:null, time:null };
+    const chipBase = 'rounded-full border px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-saguaro-300';
+    const svcEl = document.getElementById('svcChips');
+    svcEl.innerHTML = [...services.map(s => s.name), 'Not sure yet'].map(n =>
+      `<button type="button" data-v="${esc(n)}" class="${chipBase} border-sand-200 bg-sand-50 hover:border-saguaro-500">${esc(n)}</button>`).join('');
+
+    const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const dates = [];
+    const d0 = new Date(); d0.setHours(0,0,0,0);
+    for (let i = 1; dates.length < 14; i++) {
+      const d = new Date(d0); d.setDate(d0.getDate() + i);
+      if (d.getDay() !== 0) dates.push(d); // skip Sundays (demo)
+    }
+    const dateEl = document.getElementById('dateTrack');
+    dateEl.innerHTML = dates.map((d, i) => `
+      <button type="button" data-i="${i}" class="date-chip group flex w-[4.6rem] shrink-0 snap-start flex-col items-center rounded-2xl border border-sand-200 bg-sand-50 py-3 transition hover:-translate-y-0.5 hover:border-saguaro-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-saguaro-300">
+        <span class="text-xs font-bold text-saguaro-700">${dayNames[d.getDay()]}</span>
+        <span class="mt-0.5 font-display text-3xl leading-none">${d.getDate()}</span>
+        <span class="mt-1 text-[11px] font-semibold text-saguaro-500">${monthNames[d.getMonth()].slice(0,3)}</span>
+      </button>`).join('');
+    document.getElementById('monthLabel').textContent = monthNames[dates[0].getMonth()] + ' ' + dates[0].getFullYear();
+
+    const slot = t => `<button type="button" data-t="${t}" class="time-chip rounded-xl border border-sand-200 bg-sand-50 py-2.5 text-sm font-semibold transition hover:border-saguaro-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-saguaro-300">${t}</button>`;
+    document.getElementById('amSlots').innerHTML = ['8:00','9:00','10:00','10:30','11:00','11:30'].map(t => slot(t + ' AM')).join('');
+    document.getElementById('pmSlots').innerHTML = ['1:00','1:30','2:00','3:00','3:30','4:00'].map(t => slot(t + ' PM')).join('');
+
+    const on = 'border-saguaro-900 bg-saguaro-900 text-white';
+    const off = 'border-sand-200 bg-sand-50';
+    const pick = (container, btn) => {
+      container.querySelectorAll('button').forEach(b => { b.classList.remove(...on.split(' ')); b.classList.add(...off.split(' ')); b.setAttribute('aria-pressed','false'); });
+      btn.classList.remove(...off.split(' ')); btn.classList.add(...on.split(' ')); btn.setAttribute('aria-pressed','true');
+    };
+    const summary = document.getElementById('summary');
+    const fmt = d => `${dayNames[d.getDay()]}day, ${monthNames[d.getMonth()]} ${d.getDate()}`.replace('Tueday','Tuesday').replace('Wedday','Wednesday').replace('Thuday','Thursday').replace('Satday','Saturday');
+    const update = () => {
+      const parts = [state.svc, state.date ? fmt(state.date) : null, state.time].filter(Boolean);
+      summary.textContent = parts.length ? parts.join(' · ') : 'Pick a service, day and time';
+    };
+    svcEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick(svcEl, b); state.svc = b.dataset.v; update(); });
+    dateEl.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      pick(dateEl, b); state.date = dates[+b.dataset.i];
+      document.getElementById('monthLabel').textContent = monthNames[state.date.getMonth()] + ' ' + state.date.getFullYear();
+      update();
+    });
+    ['amSlots','pmSlots'].forEach(id => document.getElementById(id).addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('.time-chip').forEach(x => { x.classList.remove(...on.split(' ')); x.classList.add(...off.split(' ')); });
+      b.classList.remove(...off.split(' ')); b.classList.add(...on.split(' ')); state.time = b.dataset.t; update();
+    }));
+    // "Book this" from services pre-selects the chip
+    document.querySelectorAll('.svc-link').forEach(a => a.addEventListener('click', () => {
+      const b = svcEl.querySelector(`[data-v="${CSS.escape(a.dataset.svc)}"]`); if (b) { pick(svcEl, b); state.svc = b.dataset.v; update(); }
+    }));
+
+    const msg = document.getElementById('formMsg');
+    document.getElementById('apptForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const phone = document.getElementById('fPhone').value.trim();
+      const missing = [!state.svc && 'a service', !state.date && 'a day', !state.time && 'a time', !name && 'your name', !phone && 'your phone'].filter(Boolean);
+      msg.classList.remove('hidden', 'bg-coral-300/30', 'bg-saguaro-100', 'text-coral-600', 'text-saguaro-900');
+      if (missing.length) {
+        msg.classList.add('bg-coral-300/30', 'text-coral-600');
+        msg.textContent = 'Please choose ' + missing.join(', ') + '.';
+        return;
+      }
+      // Prototype: no backend is connected. Hook this up to a Drupal Webform / email endpoint in production.
+      msg.classList.add('bg-saguaro-100', 'text-saguaro-900');
+      msg.textContent = `Thanks, ${name}! Your request for ${state.svc} on ${fmt(state.date)} at ${state.time} is ready. (Prototype — not yet connected to the office. Please call (623) 842-1075 to confirm.)`;
+    });
+
+    // ---- Header shrink on scroll ----
+    const nav = document.getElementById('navbar');
+    const onScroll = () => nav.classList.toggle('shadow-glass', window.scrollY > 30);
+    window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+    // ---- Mobile menu ----
+    const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => { const open = menu.classList.toggle('hidden') === false; menuBtn.setAttribute('aria-expanded', open); });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); }));
+
+    // ---- Reveal on scroll + counters ----
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in'); io.unobserve(en.target);
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+
+    const countIO = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, end = +el.dataset.count; let n = 0;
+      const tick = () => { n++; el.textContent = n; if (n < end) setTimeout(tick, 1200 / end); };
+      tick(); countIO.unobserve(el);
+    }), { threshold: .5 });
+    document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  }
+  </script>
+</body>
+</html>
